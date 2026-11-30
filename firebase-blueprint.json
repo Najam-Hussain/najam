@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Admin email address." },
+        "addedBy": { "type": "string", "description": "UID of the owner who granted admin access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Clothing store product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name (e.g., Hoodies, T-Shirts)." },
+        "slug": { "type": "string", "description": "URL-safe lowercase identifier." },
+        "description": { "type": "string", "description": "Optional category tagline." },
+        "displayOrder": { "type": "integer", "description": "Sort priority ascending." },
+        "active": { "type": "boolean", "description": "Whether category is active in storefront." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "slug", "displayOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Dynamic clothing store product managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name." },
+        "description": { "type": "string", "description": "Detailed garment description." },
+        "categoryId": { "type": "string", "description": "Referenced category document ID." },
+        "categoryName": { "type": "string", "description": "Denormalized category name." },
+        "regularPrice": { "type": "number", "description": "Original regular price in PKR." },
+        "salePrice": { "type": "number", "description": "Optional discounted sale price in PKR." },
+        "images": { "type": "array", "description": "List of product image URLs or compressed JPEG data URIs." },
+        "sizes": { "type": "array", "description": "Available sizes (e.g., S, M, L, XL, XXL)." },
+        "colors": { "type": "array", "description": "Available color names." },
+        "stock": { "type": "integer", "description": "Available inventory quantity." },
+        "featured": { "type": "boolean", "description": "Shown in Featured section." },
+        "bestSeller": { "type": "boolean", "description": "Shown in Best Sellers section." },
+        "published": { "type": "boolean", "description": "Visible on customer storefront." },
+        "soldCount": { "type": "integer", "description": "Total units sold." },
+        "createdBy": { "type": "string", "description": "UID of admin who created product." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "name", "description", "categoryId", "categoryName", "regularPrice",
+        "images", "sizes", "colors", "stock", "featured", "bestSeller",
+        "published", "soldCount", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed with Cash on Delivery.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Customer Firebase Auth UID." },
+        "orderNumber": { "type": "string", "description": "Human-readable order code." },
+        "customerName": { "type": "string", "description": "Full recipient name." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "email": { "type": "string", "description": "Optional customer email." },
+        "city": { "type": "string", "description": "Delivery city." },
+        "deliveryAddress": { "type": "string", "description": "Complete street delivery address." },
+        "notes": { "type": "string", "description": "Optional delivery instructions." },
+        "paymentMethod": { "type": "string", "enum": ["COD"], "description": "Payment method." },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"],
+          "description": "Fulfillment status."
+        },
+        "items": { "type": "array", "description": "Ordered line items." },
+        "subtotal": { "type": "number", "description": "Sum of line totals." },
+        "deliveryFee": { "type": "number", "description": "Shipping fee in PKR." },
+        "totalAmount": { "type": "number", "description": "Final payable total in PKR." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "orderNumber", "customerName", "phone", "city", "deliveryAddress",
+        "paymentMethod", "status", "items", "subtotal", "deliveryFee", "totalAmount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and saved shipping details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Customer name." },
+        "email": { "type": "string", "description": "Customer email." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "phone": { "type": "string", "description": "Optional saved phone." },
+        "city": { "type": "string", "description": "Optional saved city." },
+        "address": { "type": "string", "description": "Optional saved address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Line item in a customer's persisted shopping bag.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productImage": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "regularPrice": { "type": "number" },
+        "size": { "type": "string" },
+        "color": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId", "productName", "productImage", "unitPrice", "regularPrice",
+        "size", "color", "quantity", "createdAt", "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product reference.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productImage": { "type": "string" },
+        "regularPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "categoryName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "productImage", "regularPrice", "categoryName", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer support inquiry submitted from the Contact screen.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Store administrator access registry."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Clothing store categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Dynamic clothing store catalog products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and fulfillment state."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile & PII."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User's persisted shopping cart."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User's saved wishlist items."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer support messages."
+    }
+  }
+}

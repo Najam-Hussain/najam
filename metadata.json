@@ -1,0 +1,6 @@
+{
+  "name": "Najam",
+  "description": "Full-stack streetwear e-commerce clothing store and admin management app for Najam with dynamic catalog, cart, COD checkout, and Firebase backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

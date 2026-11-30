@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Najam</string>
+    <string name="brand_wordmark">NAJAM</string>
+    <string name="brand_tagline">MONOCHROME STREETWEAR ARCHIVE</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_wishlist">Saved</string>
+    <string name="nav_bag">Bag</string>
+    <string name="nav_account">Account</string>
+    <string name="nav_admin">Admin</string>
+    <string name="payment_cod_label">Cash on Delivery (COD)</string>
+    <string name="contact_email">support@najamstreetwear.com</string>
+    <string name="contact_phone">+92 300 4128900</string>
+    <string name="contact_location">Gulberg III, Lahore, Pakistan</string>
+</resources>
